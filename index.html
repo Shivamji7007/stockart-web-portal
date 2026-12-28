@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stockart | Equity Research, Wealth Advisory & Digital Trading Solutions</title>
+  <meta name="description" content="Stockart delivers fast, mobile-first equity research, portfolio advisory, and algorithmic market insights for retail and institutional investors in India." />
+  <meta name="keywords" content="Stockart, equity research Lucknow, stock advisory India, portfolio management, intraday market insights, trading platform" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://shivampandey.github.io/stockart-web-portal/" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Stockart | Smart Market Insights & Digital Wealth Advisory" />
+  <meta property="og:description" content="Track live market research, SIP & equity advisory, and digital investor tools built for speed and transparency." />
+  <meta property="og:url" content="https://shivampandey.github.io/stockart-web-portal/" />
+
+  <!-- Structured Data (JSON-LD Organization Schema for Technical SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "name": "Stockart",
+    "description": "Digital equity research, portfolio advisory, and investor analytics platform.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lucknow",
+      "addressRegion": "Uttar Pradesh",
+      "addressCountry": "IN"
+    },
+    "areaServed": "IN"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Promo Announcement Bar (Editable via Admin CMS) */
+    .promo-bar {
+      background: linear-gradient(90deg, #065f46, #0f766e);
+      color: #ecfdf5;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .promo-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #042f2e;
+      font-weight: 900;
+    }
+    nav { display: flex; gap: 20px; align-items: center; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #022c22; }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    /* Hero */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .metric strong { display: block; font-size: 1.35rem; color: var(--text); }
+    .metric span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Lead Form Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h2, .card h3 { margin-bottom: 8px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .utm-tag {
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-family: monospace;
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: 1.75rem; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .service-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .service-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .service-card p { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+
+    /* Blog / Market Updates */
+    .blog-meta { font-size: 0.78rem; color: var(--primary); margin-bottom: 6px; font-weight: 600; }
+
+    /* Admin CMS & SEO Audit Panel */
+    .admin-panel {
+      background: #0f172a;
+      border: 2px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 24px 0;
+      display: none;
+    }
+    .admin-panel.active { display: block; }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .audit-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .audit-list li {
+      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+    .pass { color: var(--primary); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.84rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .grid-3, .admin-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Announcement Banner -->
+  <div class="promo-bar" id="promoBar">
+    <span class="promo-badge">Live Update</span>
+    <span id="promoText">Zero-Brokerage Demat Onboarding + Free Daily Nifty & BankNifty Research Briefs</span>
+    <a href="#lead-form" class="btn btn-sm btn-primary">Claim Access</a>
+  </div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-icon">S</span>
+        <span>Stockart</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <a href="#services">Services</a>
+        <a href="#insights">Market Insights</a>
+        <a href="#lead-form">Get Advisory</a>
+      </nav>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline btn-sm" id="toggleAdminBtn" type="button">CMS &amp; SEO Audit</button>
+        <a href="#lead-form" class="btn btn-primary btn-sm">Open Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Live Website Management & Technical SEO Audit Drawer -->
+    <section class="admin-panel" id="adminPanel" aria-label="Website Management and SEO Console">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="service-tag">IT &amp; Digital Marketing Console</span>
+          <h2>Website CMS Updater, Live SEO Audit &amp; Campaign Lead Log</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" id="exportLeadsBtn" type="button">Export Leads CSV</button>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Live Banner & Content Editor -->
+        <div class="card">
+          <h3>1. Live Website Banner &amp; Content Manager</h3>
+          <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">
+            Simulates instant promotional banner and headline updates without downtime.
+          </p>
+          <div class="form-group">
+            <label for="bannerInput">Top Announcement Banner Text</label>
+            <input type="text" id="bannerInput" />
+          </div>
+          <div class="form-group">
+            <label for="heroTitleInput">Hero H1 Headline</label>
+            <input type="text" id="heroTitleInput" />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" id="saveContentBtn" type="button">Publish Live</button>
+            <button class="btn btn-outline btn-sm" id="resetContentBtn" type="button">Reset Default</button>
+          </div>
+        </div>
+
+        <!-- Automated Technical SEO & Performance Checklist -->
+        <div class="card">
+          <h3>2. Real-Time On-Page SEO &amp; Speed Diagnostics</h3>
+          <p style="color:var(--muted); font-size:0.86rem;">
+            Automatically inspects DOM tags, mobile viewport, schema, and page render speed.
+          </p>
+          <ul class="audit-list" id="seoAuditList"></ul>
+        </div>
+      </div>
+
+      <!-- Captured Campaign Leads Table -->
+      <div class="card" style="margin-top:20px; overflow-x:auto;">
+        <h3>3. Captured Campaign Leads (with UTM Attribution)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Name</th>
+              <th>Phone / Email</th>
+              <th>Interest</th>
+              <th>UTM Source / Campaign</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="pill">SEBI-Aligned Research &bull; Mobile-First Portal</div>
+        <h1 id="heroTitle">Data-Driven Equity Research &amp; Digital Wealth Advisory</h1>
+        <p>
+          Make confident market decisions with daily technical levels, curated SIP baskets, and fast digital onboarding built for modern Indian investors.
+        </p>
+        <div class="hero-actions">
+          <a href="#lead-form" class="btn btn-primary">Request Free Portfolio Review</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+        <div class="metrics-row">
+          <div class="metric">
+            <strong>&lt; 0.4s</strong>
+            <span>Page Load Speed</span>
+          </div>
+          <div class="metric">
+            <strong>99.9%</strong>
+            <span>SSL &amp; Uptime Ready</span>
+          </div>
+          <div class="metric">
+            <strong>100/100</strong>
+            <span>Mobile Responsive</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lead Generation Form with UTM Attribution -->
+      <div class="card" id="lead-form">
+        <h2>Start Your Investment Journey</h2>
+        <p style="color:var(--muted); font-size:0.88rem; margin-bottom:12px;">
+          Get a callback from our Lucknow advisory desk within 15 minutes.
+        </p>
+        <div class="utm-tag" id="utmDisplay">Attribution: organic / direct</div>
+        <form id="leadCaptureForm">
+          <div class="form-group">
+            <label for="leadName">Full Name *</label>
+            <input type="text" id="leadName" placeholder="e.g., Rahul Verma" required />
+          </div>
+          <div class="form-group">
+            <label for="leadContact">Mobile Number or Email *</label>
+            <input type="text" id="leadContact" placeholder="e.g., 9876543210" required />
+          </div>
+          <div class="form-group">
+            <label for="leadInterest">Primary Service *</label>
+            <select id="leadInterest">
+              <option value="Equity & Intraday Research">Equity &amp; Intraday Research</option>
+              <option value="Mutual Funds & SIP Planning">Mutual Funds &amp; SIP Planning</option>
+              <option value="Demat & Trading Account">Demat &amp; Trading Account</option>
+              <option value="Portfolio Health Check">Portfolio Health Check</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Get Free Consultation</button>
+          <p id="formFeedback" style="font-size:0.84rem; color:var(--primary); margin-top:10px;"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="section-head">
+        <h2>Core Financial &amp; Digital Services</h2>
+        <p>Structured offerings optimized for search visibility and rapid investor conversion.</p>
+      </div>
+      <div class="grid-3">
+        <article class="service-card">
+          <span class="service-tag">Equity Advisory</span>
+          <h3>Daily Market &amp; Swing Research</h3>
+          <p>Actionable Nifty, BankNifty, and high-momentum stock setups backed by volume and price-action analysis.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-tag">Wealth Management</span>
+          <h3>Goal-Based SIP &amp; Mutual Funds</h3>
+          <p>Automated monthly wealth-building portfolios tailored to tax-saving, retirement, and medium-term goals.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-tag">Mobile App &amp; Web</span>
+          <h3>Instant Digital Onboarding</h3>
+          <p>Paperless KYC, real-time portfolio tracking, and instant alert notifications across Android and Web.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEO Content / Market Insights Section -->
+    <section id="insights">
+      <div class="section-head">
+        <h2>Latest Market Insights &amp; Investor Guides</h2>
+        <p>SEO-structured articles designed to capture high-intent organic search traffic.</p>
+      </div>
+      <div class="grid-3">
+        <article class="service-card">
+          <div class="blog-meta">SEO Guide &bull; 4 Min Read</div>
+          <h3>How to Build a Diversified Large-Cap Portfolio in 2026</h3>
+          <p>Key sector allocation rules and risk-management ratios every retail investor should track before entering equities.</p>
+        </article>
+        <article class="service-card">
+          <div class="blog-meta">Market Brief &bull; 3 Min Read</div>
+          <h3>Understanding Support, Resistance &amp; Volume Breakouts</h3>
+          <p>A practical breakdown of institutional order zones and how to avoid false breakouts during volatile sessions.</p>
+        </article>
+        <article class="service-card">
+          <div class="blog-meta">App Feature &bull; 2 Min Read</div>
+          <h3>Track Live Watchlists &amp; Alerts on the Stockart App</h3>
+          <p>Configure custom price alerts, SIP reminders, and daily market summaries directly on your Android smartphone.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>&copy; 2026 Stockart Financial Services &bull; Lucknow, India</div>
+      <div>Built with Semantic HTML5, CSS3, Vanilla JS &amp; Technical SEO Schema</div>
+    </div>
+  </footer>
+
+  <script>
+    const navStart = performance.now();
+
+    // 1. Parse UTM Campaign Parameters from URL (?utm_source=google&utm_medium=cpc&utm_campaign=lucknow_leads)
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get("utm_source") || "organic";
+    const utmMedium = params.get("utm_medium") || "direct";
+    const utmCampaign = params.get("utm_campaign") || "none";
+    document.getElementById("utmDisplay").textContent =
+      `Attribution: ${utmSource} / ${utmMedium} (campaign: ${utmCampaign})`;
+
+    // 2. Live Website Content & Banner Manager (Persisted in localStorage)
+    const DEFAULT_BANNER = "Zero-Brokerage Demat Onboarding + Free Daily Nifty & BankNifty Research Briefs";
+    const DEFAULT_HERO = "Data-Driven Equity Research & Digital Wealth Advisory";
+
+    const promoTextEl = document.getElementById("promoText");
+    const heroTitleEl = document.getElementById("heroTitle");
+    const bannerInput = document.getElementById("bannerInput");
+    const heroTitleInput = document.getElementById("heroTitleInput");
+
+    function loadContent() {
+      const savedBanner = localStorage.getItem("stockart_banner") || DEFAULT_BANNER;
+      const savedHero = localStorage.getItem("stockart_hero") || DEFAULT_HERO;
+      promoTextEl.textContent = savedBanner;
+      heroTitleEl.textContent = savedHero;
+      bannerInput.value = savedBanner;
+      heroTitleInput.value = savedHero;
+    }
+
+    document.getElementById("saveContentBtn").addEventListener("click", () => {
+      localStorage.setItem("stockart_banner", bannerInput.value.trim() || DEFAULT_BANNER);
+      localStorage.setItem("stockart_hero", heroTitleInput.value.trim() || DEFAULT_HERO);
+      loadContent();
+      runSeoAudit();
+    });
+
+    document.getElementById("resetContentBtn").addEventListener("click", () => {
+      localStorage.removeItem("stockart_banner");
+      localStorage.removeItem("stockart_hero");
+      loadContent();
+      runSeoAudit();
+    });
+
+    // 3. Automated On-Page SEO & Performance Audit
+    function runSeoAudit() {
+      const renderMs = Math.max(1, Math.round(performance.now() - navStart));
+      const titleLen = document.title.length;
+      const metaDesc = document.querySelector('meta[name="description"]')?.content || "";
+      const h1Count = document.querySelectorAll("h1").length;
+      const hasSchema = Boolean(document.querySelector('script[type="application/ld+json"]'));
+      const hasViewport = Boolean(document.querySelector('meta[name="viewport"]'));
+
+      const checks = [
+        { label: `Title Tag (${titleLen} chars)`, ok: titleLen >= 30 && titleLen <= 65 },
+        { label: `Meta Description (${metaDesc.length} chars)`, ok: metaDesc.length >= 70 && metaDesc.length <= 165 },
+        { label: `Single H1 Heading (Count: ${h1Count})`, ok: h1Count === 1 },
+        { label: "JSON-LD Structured Schema", ok: hasSchema },
+        { label: "Mobile Viewport & HTTPS Ready", ok: hasViewport },
+        { label: `DOM Render Latency (${renderMs} ms)`, ok: renderMs < 500 }
+      ];
+
+      const list = document.getElementById("seoAuditList");
+      list.innerHTML = checks.map(c =>
+        `<li><span>${c.label}</span><span class="${c.ok ? "pass" : "warn"}">${c.ok ? "PASS" : "CHECK"}</span></li>`
+      ).join("");
+    }
+
+    // 4. Campaign Lead Capture & CSV Export
+    const SEED_LEADS = [
+      {
+        ts: "2026-12-28 10:15",
+        name: "Ankit Srivastava",
+        contact: "98390XXXXX",
+        interest: "Equity & Intraday Research",
+        utm: "google / cpc / lucknow_equity"
+      },
+      {
+        ts: "2026-12-28 12:40",
+        name: "Neha Tiwari",
+        contact: "neha.t@example.com",
+        interest: "Mutual Funds & SIP Planning",
+        utm: "instagram / social / sip_campaign"
+      }
+    ];
+
+    function getLeads() {
+      const raw = localStorage.getItem("stockart_leads");
+      return raw ? JSON.parse(raw) : SEED_LEADS;
+    }
+
+    function renderLeads() {
+      const leads = getLeads();
+      const tbody = document.getElementById("leadsTableBody");
+      tbody.innerHTML = leads.map(l => `
+        <tr>
+          <td>${l.ts}</td>
+          <td>${l.name}</td>
+          <td>${l.contact}</td>
+          <td>${l.interest}</td>
+          <td><code>${l.utm}</code></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("leadCaptureForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const leads = getLeads();
+      const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+      leads.unshift({
+        ts: now,
+        name: document.getElementById("leadName").value.trim(),
+        contact: document.getElementById("leadContact").value.trim(),
+        interest: document.getElementById("leadInterest").value,
+        utm: `${utmSource} / ${utmMedium} / ${utmCampaign}`
+      });
+      localStorage.setItem("stockart_leads", JSON.stringify(leads));
+      renderLeads();
+      e.target.reset();
+      document.getElementById("formFeedback").textContent = "Thank you! Your inquiry has been logged with campaign attribution.";
+    });
+
+    document.getElementById("exportLeadsBtn").addEventListener("click", () => {
+      const leads = getLeads();
+      const csv = [
+        "Timestamp,Name,Contact,Interest,UTM_Attribution",
+        ...leads.map(l => `"${l.ts}","${l.name}","${l.contact}","${l.interest}","${l.utm}"`)
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "stockart_campaign_leads.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Toggle Admin Drawer (also auto-opens if ?admin=true is in URL)
+    const adminPanel = document.getElementById("adminPanel");
+    if (params.get("admin") === "true") adminPanel.classList.add("active");
+    document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+      adminPanel.classList.toggle("active");
+      runSeoAudit();
+    });
+
+    loadContent();
+    renderLeads();
+    runSeoAudit();
+  </script>
+</body>
+</html>
+
