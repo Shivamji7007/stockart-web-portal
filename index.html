@@ -44,6 +44,7 @@
       --primary-dark: #059669;
       --accent: #38bdf8;
       --warn: #f59e0b;
+      --danger: #ef4444;
       --radius: 12px;
     }
 
@@ -115,11 +116,11 @@
       color: #042f2e;
       font-weight: 900;
     }
-    nav { display: flex; gap: 20px; align-items: center; }
+    nav { display: flex; gap: 18px; align-items: center; }
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
       transition: color 0.2s;
     }
@@ -226,7 +227,14 @@
 
     /* Sections */
     section { padding: 52px 0; }
-    .section-head { margin-bottom: 28px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
     .section-head h2 { font-size: 1.75rem; margin-bottom: 6px; }
     .section-head p { color: var(--muted); }
 
@@ -288,6 +296,39 @@
     .pass { color: var(--primary); font-weight: 700; }
     .warn { color: var(--warn); font-weight: 700; }
 
+    /* SEO, Campaign & Play Store ASO Report */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .kpi span { font-size: 0.8rem; color: var(--muted); display: block; }
+    .kpi strong { font-size: 1.45rem; display: block; margin: 4px 0; }
+    .delta { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .good { background: rgba(16,185,129,0.15); color: var(--primary); }
+    .mid { background: rgba(245,158,11,0.15); color: var(--warn); }
+    .bad { background: rgba(239,68,68,0.15); color: var(--danger); }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -316,9 +357,17 @@
       gap: 12px;
     }
 
+    @media (max-width: 960px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 860px) {
-      .hero, .grid-3, .admin-grid { grid-template-columns: 1fr; }
+      .hero, .grid-3, .grid-2, .admin-grid { grid-template-columns: 1fr; }
       nav { display: none; }
+    }
+    @media print {
+      .promo-bar, header, .hero, #services, #insights, .admin-panel, .no-print, footer { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .kpi { border: 1px solid #ccc; background: #fff; color: #000; }
     }
   </style>
 </head>
@@ -327,7 +376,7 @@
   <!-- Dynamic Announcement Banner -->
   <div class="promo-bar" id="promoBar">
     <span class="promo-badge">Live Update</span>
-    <span id="promoText">Zero-Brokerage Demat Onboarding + Free Daily Nifty & BankNifty Research Briefs</span>
+    <span id="promoText">Zero-Brokerage Demat Onboarding + Free Daily Nifty &amp; BankNifty Research Briefs</span>
     <a href="#lead-form" class="btn btn-sm btn-primary">Claim Access</a>
   </div>
 
@@ -341,6 +390,7 @@
       <nav aria-label="Main Navigation">
         <a href="#services">Services</a>
         <a href="#insights">Market Insights</a>
+        <a href="#aso-report">SEO &amp; ASO Report</a>
         <a href="#lead-form">Get Advisory</a>
       </nav>
       <div style="display:flex; gap:8px;">
@@ -421,7 +471,7 @@
         </p>
         <div class="hero-actions">
           <a href="#lead-form" class="btn btn-primary">Request Free Portfolio Review</a>
-          <a href="#services" class="btn btn-outline">Explore Services</a>
+          <a href="#aso-report" class="btn btn-outline">View SEO &amp; ASO Report</a>
         </div>
         <div class="metrics-row">
           <div class="metric">
@@ -473,8 +523,10 @@
     <!-- Services Section -->
     <section id="services">
       <div class="section-head">
-        <h2>Core Financial &amp; Digital Services</h2>
-        <p>Structured offerings optimized for search visibility and rapid investor conversion.</p>
+        <div>
+          <h2>Core Financial &amp; Digital Services</h2>
+          <p>Structured offerings optimized for search visibility and rapid investor conversion.</p>
+        </div>
       </div>
       <div class="grid-3">
         <article class="service-card">
@@ -498,8 +550,10 @@
     <!-- SEO Content / Market Insights Section -->
     <section id="insights">
       <div class="section-head">
-        <h2>Latest Market Insights &amp; Investor Guides</h2>
-        <p>SEO-structured articles designed to capture high-intent organic search traffic.</p>
+        <div>
+          <h2>Latest Market Insights &amp; Investor Guides</h2>
+          <p>SEO-structured articles designed to capture high-intent organic search traffic.</p>
+        </div>
       </div>
       <div class="grid-3">
         <article class="service-card">
@@ -520,163 +574,38 @@
       </div>
     </section>
 
-  </main>
+    <!-- Merged analytics.html: SEO, Campaign & Play Store ASO Report -->
+    <section id="aso-report">
+      <div class="section-head">
+        <div>
+          <span class="service-tag">Analytics &amp; ASO Showcase</span>
+          <h2>Monthly SEO, Campaign &amp; Play Store ASO Report</h2>
+          <p>Sample management view combining Search Console, ad ROI, and Play Store review triage.</p>
+        </div>
+        <button class="btn btn-outline btn-sm no-print" type="button" onclick="window.print()">Print Report PDF</button>
+      </div>
 
-  <footer>
-    <div class="container footer-flex">
-      <div>&copy; 2026 Stockart Financial Services &bull; Lucknow, India</div>
-      <div>Built with Semantic HTML5, CSS3, Vanilla JS &amp; Technical SEO Schema</div>
-    </div>
-  </footer>
+      <div class="kpis">
+        <div class="kpi">
+          <span>Organic Search Clicks (GSC)</span>
+          <strong>18,420</strong>
+          <div class="delta">+24.6% vs last month</div>
+        </div>
+        <div class="kpi">
+          <span>Paid Campaign Leads &amp; CPL</span>
+          <strong>640 Leads</strong>
+          <div class="delta">Avg CPL: &#8377;78 (-12%)</div>
+        </div>
+        <div class="kpi">
+          <span>Play Store App Rating (ASO)</span>
+          <strong>4.4 &#9733;</strong>
+          <div class="delta">+1,180 new installs</div>
+        </div>
+        <div class="kpi">
+          <span>Website Uptime &amp; Core Web Vitals</span>
+          <strong>99.94%</strong>
+          <div class="delta">LCP: 1.4s &bull; SSL Valid</div>
+        </div>
+      </div>
 
-  <script>
-    const navStart = performance.now();
-
-    // 1. Parse UTM Campaign Parameters from URL (?utm_source=google&utm_medium=cpc&utm_campaign=lucknow_leads)
-    const params = new URLSearchParams(window.location.search);
-    const utmSource = params.get("utm_source") || "organic";
-    const utmMedium = params.get("utm_medium") || "direct";
-    const utmCampaign = params.get("utm_campaign") || "none";
-    document.getElementById("utmDisplay").textContent =
-      `Attribution: ${utmSource} / ${utmMedium} (campaign: ${utmCampaign})`;
-
-    // 2. Live Website Content & Banner Manager (Persisted in localStorage)
-    const DEFAULT_BANNER = "Zero-Brokerage Demat Onboarding + Free Daily Nifty & BankNifty Research Briefs";
-    const DEFAULT_HERO = "Data-Driven Equity Research & Digital Wealth Advisory";
-
-    const promoTextEl = document.getElementById("promoText");
-    const heroTitleEl = document.getElementById("heroTitle");
-    const bannerInput = document.getElementById("bannerInput");
-    const heroTitleInput = document.getElementById("heroTitleInput");
-
-    function loadContent() {
-      const savedBanner = localStorage.getItem("stockart_banner") || DEFAULT_BANNER;
-      const savedHero = localStorage.getItem("stockart_hero") || DEFAULT_HERO;
-      promoTextEl.textContent = savedBanner;
-      heroTitleEl.textContent = savedHero;
-      bannerInput.value = savedBanner;
-      heroTitleInput.value = savedHero;
-    }
-
-    document.getElementById("saveContentBtn").addEventListener("click", () => {
-      localStorage.setItem("stockart_banner", bannerInput.value.trim() || DEFAULT_BANNER);
-      localStorage.setItem("stockart_hero", heroTitleInput.value.trim() || DEFAULT_HERO);
-      loadContent();
-      runSeoAudit();
-    });
-
-    document.getElementById("resetContentBtn").addEventListener("click", () => {
-      localStorage.removeItem("stockart_banner");
-      localStorage.removeItem("stockart_hero");
-      loadContent();
-      runSeoAudit();
-    });
-
-    // 3. Automated On-Page SEO & Performance Audit
-    function runSeoAudit() {
-      const renderMs = Math.max(1, Math.round(performance.now() - navStart));
-      const titleLen = document.title.length;
-      const metaDesc = document.querySelector('meta[name="description"]')?.content || "";
-      const h1Count = document.querySelectorAll("h1").length;
-      const hasSchema = Boolean(document.querySelector('script[type="application/ld+json"]'));
-      const hasViewport = Boolean(document.querySelector('meta[name="viewport"]'));
-
-      const checks = [
-        { label: `Title Tag (${titleLen} chars)`, ok: titleLen >= 30 && titleLen <= 65 },
-        { label: `Meta Description (${metaDesc.length} chars)`, ok: metaDesc.length >= 70 && metaDesc.length <= 165 },
-        { label: `Single H1 Heading (Count: ${h1Count})`, ok: h1Count === 1 },
-        { label: "JSON-LD Structured Schema", ok: hasSchema },
-        { label: "Mobile Viewport & HTTPS Ready", ok: hasViewport },
-        { label: `DOM Render Latency (${renderMs} ms)`, ok: renderMs < 500 }
-      ];
-
-      const list = document.getElementById("seoAuditList");
-      list.innerHTML = checks.map(c =>
-        `<li><span>${c.label}</span><span class="${c.ok ? "pass" : "warn"}">${c.ok ? "PASS" : "CHECK"}</span></li>`
-      ).join("");
-    }
-
-    // 4. Campaign Lead Capture & CSV Export
-    const SEED_LEADS = [
-      {
-        ts: "2026-12-28 10:15",
-        name: "Ankit Srivastava",
-        contact: "98390XXXXX",
-        interest: "Equity & Intraday Research",
-        utm: "google / cpc / lucknow_equity"
-      },
-      {
-        ts: "2026-12-28 12:40",
-        name: "Neha Tiwari",
-        contact: "neha.t@example.com",
-        interest: "Mutual Funds & SIP Planning",
-        utm: "instagram / social / sip_campaign"
-      }
-    ];
-
-    function getLeads() {
-      const raw = localStorage.getItem("stockart_leads");
-      return raw ? JSON.parse(raw) : SEED_LEADS;
-    }
-
-    function renderLeads() {
-      const leads = getLeads();
-      const tbody = document.getElementById("leadsTableBody");
-      tbody.innerHTML = leads.map(l => `
-        <tr>
-          <td>${l.ts}</td>
-          <td>${l.name}</td>
-          <td>${l.contact}</td>
-          <td>${l.interest}</td>
-          <td><code>${l.utm}</code></td>
-        </tr>
-      `).join("");
-    }
-
-    document.getElementById("leadCaptureForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const leads = getLeads();
-      const now = new Date().toISOString().slice(0, 16).replace("T", " ");
-      leads.unshift({
-        ts: now,
-        name: document.getElementById("leadName").value.trim(),
-        contact: document.getElementById("leadContact").value.trim(),
-        interest: document.getElementById("leadInterest").value,
-        utm: `${utmSource} / ${utmMedium} / ${utmCampaign}`
-      });
-      localStorage.setItem("stockart_leads", JSON.stringify(leads));
-      renderLeads();
-      e.target.reset();
-      document.getElementById("formFeedback").textContent = "Thank you! Your inquiry has been logged with campaign attribution.";
-    });
-
-    document.getElementById("exportLeadsBtn").addEventListener("click", () => {
-      const leads = getLeads();
-      const csv = [
-        "Timestamp,Name,Contact,Interest,UTM_Attribution",
-        ...leads.map(l => `"${l.ts}","${l.name}","${l.contact}","${l.interest}","${l.utm}"`)
-      ].join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "stockart_campaign_leads.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    // Toggle Admin Drawer (also auto-opens if ?admin=true is in URL)
-    const adminPanel = document.getElementById("adminPanel");
-    if (params.get("admin") === "true") adminPanel.classList.add("active");
-    document.getElementById("toggleAdminBtn").addEventListener("click", () => {
-      adminPanel.classList.toggle("active");
-      runSeoAudit();
-    });
-
-    loadContent();
-    renderLeads();
-    runSeoAudit();
-  </script>
-</body>
-</html>
-
+      <div class
